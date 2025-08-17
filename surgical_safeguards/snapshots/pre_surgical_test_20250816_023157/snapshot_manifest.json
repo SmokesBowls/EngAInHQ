@@ -1,0 +1,39 @@
+{
+  "snapshot_id": "pre_surgical_test_20250816_023157",
+  "operation_id": "pre_surgical_test",
+  "timestamp": 1755336717.2756817,
+  "files_backed_up": [
+    "mrlore/lib/mrlore.py"
+  ],
+  "service_states": {
+    "MrLore": {
+      "status": "healthy",
+      "response": "{\"status\": \"healthy\", \"service\": \"mrlore\", \"version\": \"2.0.0\", \"models_available\": \"ollama_available\", \"timestamp\": 1755336717.3028595}",
+      "port": "7006"
+    },
+    "Council": {
+      "status": "healthy",
+      "response": "{\"status\": \"healthy\", \"service\": \"council-of-5\", \"version\": \"2.0.0\", \"members_available\": 5, \"timestamp\": 1755336717.3091996}",
+      "port": "8001"
+    },
+    "Orchestrator": {
+      "status": "healthy",
+      "response": "{\"status\": \"healthy\", \"service\": \"orchestrator\", \"version\": \"2.0.0\", \"coordinating\": true, \"timestamp\": 1755336717.3153758}",
+      "port": "9001"
+    },
+    "TraeAgent": {
+      "status": "healthy",
+      "response": "{\"status\": \"healthy\", \"service\": \"traeagent\", \"version\": \"2.0.0\", \"security_level\": \"normal\", \"timestamp\": 1755336717.3214672}",
+      "port": "4001"
+    }
+  },
+  "health_baseline": {
+    "MrLore": "operational",
+    "Council": "operational",
+    "Orchestrator": "operational",
+    "TraeAgent": "operational"
+  },
+  "checksums": {
+    "mrlore/lib/mrlore.py": "6875bf4d24cfe26973ed5d97bf9c9b0d7665dc278949aff5ac0d36edb60c2c39"
+  }
+}

@@ -1,0 +1,4 @@
+[0;36m[2025-08-17 01:50:44] orchestrator: Starting Orchestrator beacon service on port 9001[0m
+🎭 Orchestrator service started (PID: 259026)
+🌐 Service URL: http://localhost:9001
+🔍 Health check: http://localhost:9001/health

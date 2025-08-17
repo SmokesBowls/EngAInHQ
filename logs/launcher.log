@@ -1,0 +1,114 @@
+[2025-08-06 04:11:15] LAUNCHER: Starting EngAinHQ installation (full)
+[2025-08-06 04:11:15] LAUNCHER: Checking system requirements
+[2025-08-06 04:11:15] LAUNCHER: Detected OS: Linux
+[2025-08-06 04:11:15] LAUNCHER: Python version 3.12 may be too old (requires 3.7+)
+[2025-08-06 04:11:15] LAUNCHER: All system dependencies satisfied
+[2025-08-06 04:11:15] LAUNCHER: Checking optional dependencies
+[2025-08-06 04:11:15] LAUNCHER: jq: Available ✅
+[2025-08-06 04:11:15] LAUNCHER: netstat: Available ✅
+[2025-08-06 04:11:15] LAUNCHER: ollama: Available ✅
+[2025-08-06 04:11:15] LAUNCHER: Creating directory structure
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/bin
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/lib
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/etc
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/log
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/run
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/data
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/bin
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/lib
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/etc
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/log
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/run
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/data
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/mrlore/workspace
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/mrlore/cache
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/mrlore/models
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/council/sessions
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/council/members
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/council/decisions
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/speaker/{messages}
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/traeagent/execution
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/traeagent/sandbox
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/traeagent/results
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/orchestrator/workflows
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/orchestrator/executions
+[2025-08-06 04:11:15] LAUNCHER: Created: /home/tran/.engainhq/orchestrator/templates
+[2025-08-06 04:11:15] LAUNCHER: Installing full components
+[2025-08-06 04:11:15] LAUNCHER: Installing beacon_discovery (Service discovery and registration)
+[2025-08-06 04:11:15] LAUNCHER: beacon_discovery installed successfully
+[2025-08-06 04:11:15] LAUNCHER: Installing traeagent (Code execution and analysis)
+[2025-08-06 04:11:15] LAUNCHER: traeagent installed successfully
+[2025-08-06 04:11:15] LAUNCHER: Installing council_of_5 (Multi-agent reasoning system)
+[2025-08-06 04:11:15] LAUNCHER: council_of_5 installed successfully
+[2025-08-06 04:11:15] LAUNCHER: Installing orchestrator (Service coordination system)
+[2025-08-06 04:11:15] LAUNCHER: orchestrator installed successfully
+[2025-08-06 04:11:15] LAUNCHER: Installing clutterbot (File management and organization)
+[2025-08-06 04:11:15] LAUNCHER: clutterbot installed successfully
+[2025-08-06 04:11:15] LAUNCHER: Installing speaker_agent (Communication and status updates)
+[2025-08-06 04:11:15] LAUNCHER: speaker_agent installed successfully
+[2025-08-06 04:11:15] LAUNCHER: Installing mrlore (Narrative intelligence and analysis)
+[2025-08-06 04:11:15] LAUNCHER: mrlore installed successfully
+[2025-08-06 04:11:15] LAUNCHER: Created main configuration: /home/tran/.engainhq/config/engainhq.conf
+[2025-08-06 04:11:15] LAUNCHER: Created desktop entry: /home/tran/.local/share/applications/engainhq.desktop
+[2025-08-06 04:11:15] LAUNCHER: EngAinHQ installation completed
+[2025-08-06 04:11:15] LAUNCHER: Setting up EngAinHQ environment
+[2025-08-09 16:21:13] LAUNCHER: Deploying EngAinHQ ecosystem
+[2025-08-09 16:21:13] LAUNCHER: Health check found 7 issues
+[2025-08-09 16:29:20] LAUNCHER: Deploying EngAinHQ ecosystem
+[2025-08-09 21:55:45] LAUNCHER: Starting EngAinHQ installation (full)
+[2025-08-09 21:55:45] LAUNCHER: Checking system requirements
+[2025-08-09 21:55:45] LAUNCHER: Detected OS: Linux
+[2025-08-09 21:55:45] LAUNCHER: Python version 3.12 may be too old (requires 3.7+)
+[2025-08-09 21:55:45] LAUNCHER: All system dependencies satisfied
+[2025-08-09 21:55:45] LAUNCHER: Checking optional dependencies
+[2025-08-09 21:55:45] LAUNCHER: jq: Available ✅
+[2025-08-09 21:55:45] LAUNCHER: netstat: Available ✅
+[2025-08-09 21:55:45] LAUNCHER: ollama: Available ✅
+[2025-08-09 21:55:45] LAUNCHER: Creating directory structure
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/bin
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/lib
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/etc
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/log
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/run
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/data
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/bin
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/lib
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/etc
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/log
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/run
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/clutterbot/data
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/mrlore/workspace
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/mrlore/cache
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/mrlore/models
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/council/sessions
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/council/members
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/council/decisions
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/speaker/{messages}
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/traeagent/execution
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/traeagent/sandbox
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/traeagent/results
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/orchestrator/workflows
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/orchestrator/executions
+[2025-08-09 21:55:45] LAUNCHER: Created: /home/tran/.engainhq/orchestrator/templates
+[2025-08-09 21:55:45] LAUNCHER: Installing full components
+[2025-08-09 21:55:45] LAUNCHER: Installing beacon_discovery (Service discovery and registration)
+[2025-08-09 21:55:45] LAUNCHER: beacon_discovery installed successfully
+[2025-08-09 21:55:45] LAUNCHER: Installing traeagent (Code execution and analysis)
+[2025-08-09 21:55:45] LAUNCHER: traeagent installed successfully
+[2025-08-09 21:55:45] LAUNCHER: Installing council_of_5 (Multi-agent reasoning system)
+[2025-08-09 21:55:45] LAUNCHER: council_of_5 installed successfully
+[2025-08-09 21:55:45] LAUNCHER: Installing orchestrator (Service coordination system)
+[2025-08-09 21:55:45] LAUNCHER: orchestrator installed successfully
+[2025-08-09 21:55:45] LAUNCHER: Installing clutterbot (File management and organization)
+[2025-08-09 21:55:45] LAUNCHER: clutterbot installed successfully
+[2025-08-09 21:55:45] LAUNCHER: Installing speaker_agent (Communication and status updates)
+[2025-08-09 21:55:45] LAUNCHER: speaker_agent installed successfully
+[2025-08-09 21:55:45] LAUNCHER: Installing mrlore (Narrative intelligence and analysis)
+[2025-08-09 21:55:45] LAUNCHER: mrlore installed successfully
+[2025-08-09 21:55:45] LAUNCHER: Created main configuration: /home/tran/.engainhq/config/engainhq.conf
+[2025-08-09 21:55:45] LAUNCHER: Created desktop entry: /home/tran/.local/share/applications/engainhq.desktop
+[2025-08-09 21:55:45] LAUNCHER: EngAinHQ installation completed
+[2025-08-09 21:55:45] LAUNCHER: Deploying EngAinHQ ecosystem
+[2025-08-09 21:55:45] LAUNCHER: Health check found 6 issues
+[2025-08-09 21:55:45] LAUNCHER: Starting all EngAinHQ services
+[2025-08-09 21:55:45] LAUNCHER: Services started successfully

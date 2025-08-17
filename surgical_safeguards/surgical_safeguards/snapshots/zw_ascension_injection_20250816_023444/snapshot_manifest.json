@@ -1,0 +1,35 @@
+{
+  "snapshot_id": "zw_ascension_injection_20250816_023444",
+  "operation_id": "zw_ascension_injection",
+  "timestamp": 1755336884.993002,
+  "files_backed_up": [],
+  "service_states": {
+    "MrLore": {
+      "status": "healthy",
+      "response": "{\"status\": \"healthy\", \"service\": \"mrlore\", \"version\": \"2.0.0\", \"models_available\": \"ollama_available\", \"timestamp\": 1755336885.018322}",
+      "port": "7006"
+    },
+    "Council": {
+      "status": "healthy",
+      "response": "{\"status\": \"healthy\", \"service\": \"council-of-5\", \"version\": \"2.0.0\", \"members_available\": 5, \"timestamp\": 1755336885.024818}",
+      "port": "8001"
+    },
+    "Orchestrator": {
+      "status": "healthy",
+      "response": "{\"status\": \"healthy\", \"service\": \"orchestrator\", \"version\": \"2.0.0\", \"coordinating\": true, \"timestamp\": 1755336885.0314083}",
+      "port": "9001"
+    },
+    "TraeAgent": {
+      "status": "healthy",
+      "response": "{\"status\": \"healthy\", \"service\": \"traeagent\", \"version\": \"2.0.0\", \"security_level\": \"normal\", \"timestamp\": 1755336885.037943}",
+      "port": "4001"
+    }
+  },
+  "health_baseline": {
+    "MrLore": "operational",
+    "Council": "operational",
+    "Orchestrator": "operational",
+    "TraeAgent": "operational"
+  },
+  "checksums": {}
+}

@@ -1,0 +1,6 @@
+[0;36m[2025-08-16 21:37:46] speaker-agent: Starting SpeakerAgent service on port 8085[0m
+🔊 SpeakerAgent service started (PID: 238354)
+🌐 Service URL: http://localhost:8085
+📨 Message API: POST http://localhost:8085/say
+
+Test message: curl -X POST http://localhost:8085/say -d '{"msg":"Test message","pri":2}' -H 'Content-Type: application/json'

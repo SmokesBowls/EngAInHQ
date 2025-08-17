@@ -1,0 +1,6 @@
+[0;36m[2025-08-17 01:50:44] mrlore: Starting MrLore beacon service on port 7006[0m
+🧠 MrLore service started (PID: 259027)
+🌐 Service URL: http://localhost:7006
+🔍 Health check: http://localhost:7006/health
+
+❌ Use Ctrl+C to stop service

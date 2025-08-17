@@ -1,0 +1,42 @@
+#!/bin/bash
+# 🧪 Council of 5 Test Launcher
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+COUNCIL_HOME="$(dirname "$SCRIPT_DIR")"
+
+# Set Python path
+export PYTHONPATH="$COUNCIL_HOME/lib:$PYTHONPATH"
+
+# Execute requested command
+case "$1" in
+    "beacon")
+        shift
+        python3 -m council_beacon "$@"
+        ;;
+    "okgpt")
+        shift
+        python3 -m okgpt "$@"
+        ;;
+    "okgpt-ultimate")
+        shift
+        python3 -m okgpt_ultimate "$@"
+        ;;
+    "service")
+        shift
+        python3 "$COUNCIL_HOME/lib/council_service.py" "$@"
+        ;;
+    "discovery")
+        shift
+        python3 -m service_discovery "$@"
+        ;;
+    *)
+        echo "Council of 5 Test Environment Commands:"
+        echo "  council beacon        - Start the beacon service"
+        echo "  council okgpt         - Run OKGPT standard"
+        echo "  council okgpt-ultimate - Run OKGPT Ultimate"
+        echo "  council service       - Start main council service"
+        echo "  council discovery     - Service discovery"
+        echo ""
+        echo "Environment location: $COUNCIL_HOME"
+        ;;
+esac

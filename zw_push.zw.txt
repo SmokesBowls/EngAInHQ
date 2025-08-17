@@ -1,0 +1,6 @@
+# zw_push.zw.txt
+!zw/git.intent:
+  action: commit_and_push
+  message: "🧠 Initial push of AI Empire HQ: .engainhq core systems"
+  branch: master
+  upstream: origin

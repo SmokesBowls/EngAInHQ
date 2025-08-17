@@ -1,0 +1,41 @@
+🎭 ZW Universal Broker starting...
+🌐 Orchestrating multiple AI domains through ZW protocol
+📁 Artifacts: broker_artifacts
+ * Serving Flask app 'zw_broker'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5010
+ * Running on http://192.168.12.184:5010
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 165-099-773
+127.0.0.1 - - [17/Aug/2025 01:33:17] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:34:15] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:38:35] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:38:43] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:38:43] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:38:43] "GET /status HTTP/1.1" 404 -
+127.0.0.1 - - [17/Aug/2025 01:38:43] "GET /engines HTTP/1.1" 404 -
+127.0.0.1 - - [17/Aug/2025 01:38:43] "GET /services HTTP/1.1" 404 -
+127.0.0.1 - - [17/Aug/2025 01:38:43] "GET /coordination HTTP/1.1" 404 -
+127.0.0.1 - - [17/Aug/2025 01:39:36] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:39:36] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:39:36] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:39:51] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:42:18] "POST /coordinate HTTP/1.1" 404 -
+127.0.0.1 - - [17/Aug/2025 01:44:17] "POST /orchestrate HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:44:17] "POST /discover HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:44:29] "POST /orchestrate HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:44:29] "POST /discover HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:44:40] "POST /orchestrate HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:44:40] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:47:46] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:47:47] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:47:47] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:50:34] "POST /orchestrate HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 01:51:22] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 02:03:05] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 02:03:05] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Aug/2025 02:03:05] "POST /orchestrate HTTP/1.1" 200 -

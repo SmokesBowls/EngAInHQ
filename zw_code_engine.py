@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""
+ZW Code Engine - Prototype Implementation
+Converts ZW protocol requests into working code artifacts
+"""
+
+from flask import Flask, request, jsonify, send_file
+import json
+import tempfile
+import os
+import subprocess
+import zipfile
+from pathlib import Path
+from typing import Dict, List, Any, Optional
+import uuid
+
+app = Flask(__name__)
+
+# Supported ZW Code Profiles
+SUPPORTED_PROFILES = {
+    "zw/code.intent": "0.3.0",
+    "zw/code.plan": "0.2.2", 
+    "zw/code.scaffold": "0.4.1",
+    "zw/code.impl": "0.4.1",
+    "zw/code.test": "0.3.0",
+    "zw/code.build": "0.2.0",
+    "zw/code.run": "0.2.0",
+    "zw/code.diff": "0.1.0"
+}
+
+class ZWCodeEngine:
+    def __init__(self):
+        self.sandbox_root = Path("./sandbox")
+        self.sandbox_root.mkdir(exist_ok=True)
+        
+    def probe_capabilities(self, requested_profiles: List[str]) -> Dict[str, Any]:
+        """Engine self-report: what ZW profiles we support"""
+        supported = {}
+        partial = {}
+        declined = []
+        
+        for profile in requested_profiles:
+            profile_name = profile.split('@')[0]  # Strip version
+            if profile_name in SUPPORTED_PROFILES:
+                supported[profile_name] = SUPPORTED_PROFILES[profile_name]
+            else:
+                declined.append(profile)
+                
+        return {
+            "engine": {"name": "ZW-CodeSmith", "version": "0.2.1"},
+            "supports": supported,
+            "partial": partial,
+            "declines": declined,
+            "hints": {
+                "langs": ["python"],
+                "runners": ["pytest"],
+                "max_tokens": 65536,
+                "sandbox": str(self.sandbox_root)
+            }
+        }
+    
+    def normalize_request(self, zw_request: Dict[str, Any]) -> Dict[str, Any]:
+        """Normalize ZW request and return warnings"""
+        warnings = []
+        normalized = {}
+        
+        # Extract intent
+        if "intent" in zw_request:
+            intent = zw_request["intent"]
+            normalized.update({
+                "lang": intent.get("language", "python"),
+                "domain": intent.get("domain", "cli_tool"),
+                "brief": intent.get("brief", ""),
+                "constraints": intent.get("constraints", []),
+                "acceptance": intent.get("acceptance", [])
+            })
+            
+        # Extract plan
+        if "plan" in zw_request:
+            plan = zw_request["plan"]
+            normalized["modules"] = plan.get("modules", [])
+            
+        # Extract implementation preferences
+        if "impl" in zw_request:
+            impl = zw_request["impl"]
+            normalized["style"] = impl.get("style", {})
+            normalized["coverage_target"] = impl.get("coverage_target", 0.80)
+            
+        return {
+            "normalized": normalized,
+            "warnings": warnings
+        }
+    
+    def generate_project(self, normalized: Dict[str, Any]) -> Dict[str, Any]:
+        """Generate complete project from normalized ZW request"""
+        project_id = str(uuid.uuid4())[:8]
+        project_dir = self.sandbox_root / f"proj_{project_id}"
+        project_dir.mkdir(exist_ok=True)
+        
+        # Extract project details
+        brief = normalized.get("brief", "ZW Generated Project")
+        lang = normalized.get("lang", "python")
+        modules = normalized.get("modules", [])
+        acceptance = normalized.get("acceptance", [])
+        
+        artifacts = []
+        
+        if lang == "python":
+            artifacts.extend(self._generate_python_project(project_dir, brief, modules, acceptance))
+            
+        # Run initial tests
+        test_results = self._run_tests(project_dir)
+        
+        # Create zip artifact
+        zip_path = self._create_zip_artifact(project_dir, project_id)
+        
+        return {
+            "project_id": project_id,
+            "project_dir": str(project_dir),
+            "artifacts": artifacts,
+            "test_results": test_results,
+            "zip_artifact": str(zip_path)
+        }
+    
+    def _generate_python_project(self, project_dir: Path, brief: str, modules: List[Dict], acceptance: List[str]) -> List[str]:
+        """Generate Python project structure"""
+        artifacts = []
+        
+        # Create pyproject.toml
+        pyproject_content = f'''[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zw-generated-project"
+version = "0.1.0"
+description = "{brief}"
+authors = [{{name = "ZW Engine", email = "zw@example.com"}}]
+license = {{text = "MIT"}}
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.1.0"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+'''
+        
+        pyproject_path = project_dir / "pyproject.toml"
+        pyproject_path.write_text(pyproject_content)
+        artifacts.append("pyproject.toml")
+        
+        # Create README.md
+        readme_content = f'''# {brief}
+
+Generated by ZW Code Engine
+
+## Usage
+
+```bash
+pip install -e .
+pytest
+```
+
+## Acceptance Criteria
+
+{chr(10).join(f"- {criterion}" for criterion in acceptance)}
+'''
+        
+        readme_path = project_dir / "README.md"
+        readme_path.write_text(readme_content)
+        artifacts.append("README.md")
+        
+        # Generate modules based on plan
+        for module in modules:
+            module_name = module.get("name", "main.py")
+            module_path = project_dir / module_name
+            module_path.parent.mkdir(parents=True, exist_ok=True)
+            
+            if module_name.endswith("__init__.py"):
+                module_path.write_text('"""ZW Generated Module"""\n')
+            elif "test_" in module_name:
+                test_content = self._generate_test_file(module, acceptance)
+                module_path.write_text(test_content)
+            else:
+                code_content = self._generate_code_file(module, brief)
+                module_path.write_text(code_content)
+                
+            artifacts.append(module_name)
+            
+        return artifacts
+    
+    def _generate_code_file(self, module: Dict, brief: str) -> str:
+        """Generate a basic Python code file"""
+        apis = module.get("apis", [])
+        
+        # Use regular string concatenation to avoid f-string + triple quote issues
+        docstring = '"""' + brief + '\nGenerated by ZW Code Engine\n"""'
+        
+        content = docstring + '''
+
+import sys
+from typing import List
+
+
+'''
+        
+        for api in apis:
+            fn_signature = api.get("fn", "main()")
+            content += f'''def {fn_signature}:
+    """Generated function - implement logic here"""
+    pass
+
+
+'''
+        
+        # Add main if this looks like a CLI
+        if "cli" in module.get("name", ""):
+            content += '''
+def main():
+    """Main entry point"""
+    print("ZW Generated CLI - implement your logic!")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+'''
+        
+        return content
+    
+    def _generate_test_file(self, module: Dict, acceptance: List[str]) -> str:
+        """Generate pytest test file"""
+        content = '''"""
+Tests for ZW generated code
+"""
+
+import pytest
+
+
+def test_basic_functionality():
+    """Basic test - implement according to acceptance criteria"""
+    assert True, "Implement your tests here"
+
+
+'''
+        
+        # Add tests based on acceptance criteria
+        for i, criterion in enumerate(acceptance):
+            content += f'''
+def test_acceptance_criterion_{i + 1}():
+    """Test: {criterion}"""
+    # TODO: Implement test for: {criterion}
+    assert True, "Implement this acceptance test"
+
+
+'''
+        
+        return content
+    
+    def _run_tests(self, project_dir: Path) -> Dict[str, Any]:
+        """Run pytest and return results"""
+        try:
+            result = subprocess.run(
+                ["python", "-m", "pytest", "-v", "--tb=short"],
+                cwd=project_dir,
+                capture_output=True,
+                text=True,
+                timeout=30
+            )
+            
+            return {
+                "passed": "PASSED" in result.stdout,
+                "stdout": result.stdout,
+                "stderr": result.stderr,
+                "returncode": result.returncode
+            }
+        except Exception as e:
+            return {
+                "passed": False,
+                "error": str(e),
+                "stdout": "",
+                "stderr": ""
+            }
+    
+    def _create_zip_artifact(self, project_dir: Path, project_id: str) -> Path:
+        """Create zip file of project"""
+        zip_path = self.sandbox_root / f"artifact_{project_id}.zip"
+        
+        with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+            for file_path in project_dir.rglob('*'):
+                if file_path.is_file():
+                    arcname = file_path.relative_to(project_dir)
+                    zipf.write(file_path, arcname)
+        
+        return zip_path
+
+
+# Flask routes
+engine = ZWCodeEngine()
+
+@app.route('/probe', methods=['POST'])
+def probe():
+    """Capability negotiation endpoint"""
+    data = request.get_json()
+    requested_profiles = data.get('probe', [])
+    
+    capabilities = engine.probe_capabilities(requested_profiles)
+    return jsonify(capabilities)
+
+@app.route('/render', methods=['POST'])
+def render():
+    """Main code generation endpoint"""
+    zw_request = request.get_json()
+    
+    # Normalize the request
+    norm_result = engine.normalize_request(zw_request)
+    normalized = norm_result["normalized"]
+    warnings = norm_result["warnings"]
+    
+    # Generate the project
+    result = engine.generate_project(normalized)
+    
+    return jsonify({
+        "accepted": list(SUPPORTED_PROFILES.keys()),
+        "warnings": warnings,
+        "normalized": normalized,
+        "artifacts": {
+            "manifest": result["artifacts"],
+            "project_id": result["project_id"],
+            "test_results": result["test_results"]
+        }
+    })
+
+@app.route('/artifact/<project_id>', methods=['GET'])
+def get_artifact(project_id):
+    """Download project zip file"""
+    zip_path = engine.sandbox_root / f"artifact_{project_id}.zip"
+    
+    if zip_path.exists():
+        return send_file(zip_path, as_attachment=True)
+    else:
+        return jsonify({"error": "Artifact not found"}), 404
+
+@app.route('/health', methods=['GET'])
+def health():
+    """Health check endpoint"""
+    return jsonify({
+        "status": "healthy",
+        "engine": "ZW-CodeSmith",
+        "version": "0.2.1",
+        "profiles": list(SUPPORTED_PROFILES.keys())
+    })
+
+
+if __name__ == '__main__':
+    print("🚀 ZW Code Engine starting...")
+    print(f"📁 Sandbox: {engine.sandbox_root}")
+    print(f"🔧 Supported profiles: {list(SUPPORTED_PROFILES.keys())}")
+    
+    app.run(host='0.0.0.0', port=5001, debug=True)

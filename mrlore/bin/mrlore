@@ -1,0 +1,32 @@
+#!/bin/bash
+# 🧪 MrLore Test Launcher
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+MRLORE_HOME="$(dirname "$SCRIPT_DIR")"
+
+# Set Python path
+export PYTHONPATH="$MRLORE_HOME/lib:$PYTHONPATH"
+
+# Execute requested command
+case "$1" in
+    "beacon")
+        shift
+        python3 -m mrlore_beacon "$@"
+        ;;
+    "compare")
+        shift
+        python3 -m mrlore_compare "$@"
+        ;;
+    "service")
+        shift
+        python3 "$MRLORE_HOME/lib/mrlore_service.py" "$@"
+        ;;
+    *)
+        echo "MrLore Test Environment Commands:"
+        echo "  mrlore beacon     - Start the beacon service"
+        echo "  mrlore compare    - Run comparison functions"
+        echo "  mrlore service    - Start main service"
+        echo ""
+        echo "Environment location: $MRLORE_HOME"
+        ;;
+esac

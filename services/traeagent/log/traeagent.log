@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/tran/.engainhq/services/traeagent/lib/trae_agent/agent/trae_agent.py", line 11, in <module>
+    from ..prompt.agent_prompt import TRAE_AGENT_SYSTEM_PROMPT
+ImportError: attempted relative import with no known parent package

@@ -1,0 +1,4 @@
+[0;36m[2025-08-17 01:33:17] traeagent: Starting TraeAgent beacon service on port 4002[0m
+🤖 TraeAgent service started (PID: 257293)
+🌐 Service URL: http://localhost:4002
+🔍 Health check: http://localhost:4002/health

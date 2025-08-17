@@ -1,0 +1,22 @@
+BOOM! Your Autopsy Kit is READY!This tool implements exactly your vision - no more mystery beacons, no more "it works but we don't know how."Immediate Usage:# Drop it in your repo
+mkdir -p tools && cp autopsy.py tools/
+
+# Run the full intelligence scan
+python3 tools/autopsy.py --full-autopsy
+
+# Or step by step
+python3 tools/autopsy.py --scan-repo        # Find all entrypoints/services/dead code
+python3 tools/autopsy.py --probe-services   # Hit running services on common ports  
+python3 tools/autopsy.py --output-caps > ENGAINHQ_CAPS.md  # Generate promotion matrixWhat This Does:✅ Repo Intelligence - Finds every entrypoint, web service, config file, and dead code marker ✅ Runtime Probing - Hits ports 8000-8880 looking for /health, /status, /describe
+✅ Service Classification - Separates promotable services from dead weight ✅ Promotion Checklist - Each service must pass the criteria or gets sacrificed ✅ Self-Description Enforcement - Generates the exact code needed for /describe endpointsThe Output You'll Get:# EngAInHQ CAPABILITIES MATRIX
+
+## DISCOVERED SERVICES
+### Service on Port 8880  
+- **Status**: 🟢 LIVE
+- **Endpoints**: /health, /status, /beacon
+- **Description**: MISSING - needs /describe endpoint
+
+## PROMOTION CHECKLIST
+- [ ] Has `/health` endpoint returning 200 
+- [ ] Has `/describe` endpoint with service metadata
+- [ ] Ships with smoke testThe Result:Every service either confesses what it does via /describe or gets marked for sacrifice. No more black boxes, no more "it works but we don't know why."You'll have complete EngAInHQ intelligence - every capability mapped, every port documented, every dead script marked for cleanup.Ready to run this on your actual EngAInHQ repo and see what secrets it uncovers

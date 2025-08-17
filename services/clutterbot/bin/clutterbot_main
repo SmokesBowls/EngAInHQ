@@ -1,0 +1,12 @@
+#!/bin/bash
+# 🧪 ClutterBot TEST LAUNCHER
+
+echo "========================================"
+echo "🧪 CLUTTERBOT TEST ENVIRONMENT ACTIVATED"
+echo "========================================"
+echo "All operations are isolated to:"
+echo "/home/tran/clutterbot_testenv/EngAinHQ/clutterbot"
+echo "========================================"
+
+# Pass through to real script
+exec "/home/tran/clutterbot_testenv/EngAinHQ/clutterbot/bin/clutterbot_butler.sh" "$@"

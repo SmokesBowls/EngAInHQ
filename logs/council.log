@@ -1,0 +1,4 @@
+[0;36m[2025-08-16 21:37:36] council-of-5: Starting Council of 5 beacon service on port 8001[0m
+🏛️  Council of 5 service started (PID: 238325)
+🌐 Service URL: http://localhost:8001
+🔍 Health check: http://localhost:8001/health
